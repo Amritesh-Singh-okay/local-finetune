@@ -19,6 +19,9 @@ def parse_whatsapp(filepath):
                     "Sender": "Krishna" if sender == MY_NAME else "Siya",
                     "text": text.replace('<Media omitted>', '[media]')
                 })
+            else:
+                if messages and line:
+                    messages[-1]['text'] += ' ' + line
             
     return messages
 
