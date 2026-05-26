@@ -38,3 +38,6 @@ print(f"Total messages: {len(all_messages)}")
 
 all_messages = sorted(all_messages, key=lambda m: datetime.strptime(m['datetime'], '%m/%d/%y %I:%M %p'))
 
+with open('messages.json','w',encoding='utf-8') as file:
+    json.dump(all_messages,file,ensure_ascii=False, indent=2)
+print("Saved to messages.json")
