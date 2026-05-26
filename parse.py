@@ -1,5 +1,7 @@
 import re
 import json
+import glob
+
 
 MY_NAME = "Amritesh Singh"
 
@@ -19,11 +21,15 @@ def parse_whatsapp(filepath):
                 })
     return messages
 
-list1 = parse_whatsapp(r"D:\Chat-Model\data\Whatsapp\WhatsApp Chat with Shishimaru.txt")
-list2 = parse_whatsapp(r"D:\Chat-Model\data\Whatsapp\WhatsApp Chat with BING BONG.txt")
-list3 = parse_whatsapp(r"D:\Chat-Model\data\Whatsapp\WhatsApp Chat with Bitch.txt")
+all_messages = []
 
-all_messages = list1 + list2 + list3
+files = glob.glob(r"D:\Chat-Model\data\Whatsapp\*.txt")
+
+for file in files:
+    all_messages+=parse_whatsapp(file) 
+
 all_messages = [m for m in all_messages if 'This message was deleted' not in m['text']]
+
+print(f"Total messages: {len(all_messages)}")
 
 
