@@ -1,7 +1,7 @@
 import re
 import json
 import glob
-
+from datetime import datetime
 
 MY_NAME = "Amritesh Singh"
 
@@ -19,6 +19,7 @@ def parse_whatsapp(filepath):
                     "Sender": "Krishna" if sender == MY_NAME else "Siya",
                     "text": text.replace('<Media omitted>', '[media]')
                 })
+            
     return messages
 
 all_messages = []
@@ -32,4 +33,5 @@ all_messages = [m for m in all_messages if 'This message was deleted' not in m['
 
 print(f"Total messages: {len(all_messages)}")
 
+all_messages = sorted(all_messages, key=lambda m: datetime.strptime(m['datetime'], '%m/%d/%y %I:%M %p'))
 
