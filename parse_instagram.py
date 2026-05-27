@@ -56,3 +56,6 @@ all_messages.sort(key=lambda x: x["datetime"])
 print(f"Parsed {len(all_messages)} Instagram messages")
 
 
+with open('messages_insta.json','w',encoding='utf-8') as file:
+    json.dump(all_messages,file,ensure_ascii=False, indent=2)
+print("Saved to messages_insta.json")
