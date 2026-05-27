@@ -44,7 +44,7 @@ for file in file_path:
         
         all_messages.append({
             "datetime": dt.strftime("%Y-%m-%d %H:%M:%S"),
-            "sender": sender,
+            "Sender": sender,
             "text": text
         })
 
