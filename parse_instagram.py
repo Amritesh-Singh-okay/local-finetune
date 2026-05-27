@@ -28,6 +28,8 @@ for file in file_path:
 
             if content == "Liked a message":
                 continue
+            if content.startswith("Reacted ") and "to your message" in content:
+                continue
             if content.endswith("sent an attachment."):
                 text = "[shared reel]"
             else:
