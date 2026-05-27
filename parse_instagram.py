@@ -1,6 +1,7 @@
 import json
 import glob
 from datetime import datetime
+import re
 
 file_path = glob.glob(r"D:\Chat-Model\data\instagram\*.json")
 
@@ -34,6 +35,8 @@ for file in file_path:
                 text = "[shared reel]"
             else:
                 text = fix_encoding(content)
+                text = re.sub(r'\n{3,}', '\n\n', text)
+                text = text.strip()
         elif "photos" in msg:
             text = "[photo]"
         else:
