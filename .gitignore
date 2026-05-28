@@ -1,5 +1,10 @@
-data/
-venv/
-__pycache__/
 *.txt
 *.json
+*.jsonl
+data/
+merged/
+training/
+venv/
+venv312/
+__pycache__/
+unsloth_compiled_cache/
