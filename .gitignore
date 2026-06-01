@@ -9,3 +9,4 @@ venv312/
 __pycache__/
 unsloth_compiled_cache/
 model/
+parsed_data/
